@@ -1,4 +1,4 @@
-# OWASP Juice Shop — Login Admin (SQL Injection)
+# OWASP Juice Shop - Login Admin (SQL Injection)
 
 **Challenge:** Login Admin  
 **Difficulty:** ★☆☆☆☆ (Easy)  
