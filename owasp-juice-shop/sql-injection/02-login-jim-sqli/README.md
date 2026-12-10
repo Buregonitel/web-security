@@ -1,4 +1,4 @@
-# OWASP Juice Shop — Login Jim (SQL Injection)
+# OWASP Juice Shop - Login Jim (SQL Injection)
 
 **Challenge:** Login Jim  
 **Difficulty:** ★★☆☆☆  
