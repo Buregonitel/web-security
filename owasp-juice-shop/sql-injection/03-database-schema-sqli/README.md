@@ -1,7 +1,7 @@
-# OWASP Juice Shop — Database Schema (SQL Injection)
+# OWASP Juice Shop - Database Schema (SQL Injection)
 
 **Challenge:** Database Schema  
-**Difficulty:** ★★☆☆☆  
+**Difficulty:** ★★★☆☆  
 **Category:** Injection  
 **Date Completed:** 10 December 2026  
 **Status:** Solved
