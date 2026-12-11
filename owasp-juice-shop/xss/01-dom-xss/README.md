@@ -1,4 +1,4 @@
-# OWASP Juice Shop — DOM XSS
+# OWASP Juice Shop - DOM XSS
 
 **Challenge:** DOM XSS  
 **Difficulty:** ★★☆☆☆  
@@ -97,10 +97,6 @@ GET /#/search?q=<iframe%20src%3D"javascript:alert('xss')">
 
 ![DOM XSS solved](01-dom-xss-solved.png)
 
-### Bonus Payload (SoundCloud)
-
-![Bonus Payload](02-bonus-payload.png)
-
 ### Source: bypassSecurityTrustHtml
 
 ![bypassSecurityTrustHtml](03-source-bypassSecurityTrustHtml.png)
@@ -126,7 +122,6 @@ GET /#/search?q=<iframe%20src%3D"javascript:alert('xss')">
 - DOM XSS does not need a server-side reflection — the sink is in client-side JavaScript.
 - `bypassSecurityTrustHtml` is a common and dangerous pattern in Angular apps.
 - Even “simple” payloads like `<iframe src="javascript:...">` are enough when sanitization is disabled.
-- Some challenges require an exact payload (Bonus Payload).
 
 ---
 
