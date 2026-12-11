@@ -1,7 +1,7 @@
-# OWASP Juice Shop — Bonus Payload (DOM XSS)
+# OWASP Juice Shop - Bonus Payload (DOM XSS)
 
 **Challenge:** Bonus Payload  
-**Difficulty:** ★★★☆☆  
+**Difficulty:** ★★☆☆☆  
 **Category:** XSS / DOM-based  
 **Date Completed:** 11 December 2026  
 **Status:** Solved
