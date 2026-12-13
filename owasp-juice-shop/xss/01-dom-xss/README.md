@@ -78,7 +78,7 @@ GET /#/search?q=<iframe%20src%3D"javascript:alert('xss')">
 ```
 
 - The payload lives in the **client-side** part of the URL (hash or query).
-- No server-side reflection is required — pure DOM XSS.
+- No server-side reflection is required - pure DOM XSS.
 - The value is read by Angular, passed through `bypassSecurityTrustHtml`, and written via `innerHTML`.
 
 ---
@@ -119,7 +119,7 @@ GET /#/search?q=<iframe%20src%3D"javascript:alert('xss')">
 
 ## Key Takeaways
 
-- DOM XSS does not need a server-side reflection — the sink is in client-side JavaScript.
+- DOM XSS does not need a server-side reflection - the sink is in client-side JavaScript.
 - `bypassSecurityTrustHtml` is a common and dangerous pattern in Angular apps.
 - Even “simple” payloads like `<iframe src="javascript:...">` are enough when sanitization is disabled.
 
