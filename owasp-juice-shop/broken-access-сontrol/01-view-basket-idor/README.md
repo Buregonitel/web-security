@@ -1,4 +1,4 @@
-# OWASP Juice Shop — View Basket (IDOR)
+# OWASP Juice Shop - View Basket (IDOR)
 
 **Challenge:** View Basket  
 **Difficulty:** ★★☆☆☆  
@@ -85,19 +85,19 @@ This is a classic horizontal privilege escalation / IDOR.
 
 ### Challenge solved
 
-![Challenge solved](01-challenge-solved.png)
+![Challenge solved](01-challenge-solved.jpeg)
 
 ### Basket API response
 
-![Basket response](02-basket-response.png)
+![Basket response](02-basket-response.jpeg)
 
 ### Request headers (IDOR)
 
-![Request headers](03-request-headers.png)
+![Request headers](03-request-headers.jpeg)
 
 ### curl example
 
-![curl example](04-curl-example.png)
+![curl example](04-curl-example.jpeg)
 
 ---
 
@@ -110,7 +110,7 @@ This is a classic horizontal privilege escalation / IDOR.
    }
    ```
 2. Prefer opaque, unpredictable identifiers (UUIDs) instead of sequential integers.
-3. Never rely only on “user is authenticated” — always verify authorization for the specific object.
+3. Never rely only on “user is authenticated” - always verify authorization for the specific object.
 4. Use indirect object references (map internal IDs to user-specific tokens).
 5. Log and monitor access to other users’ resources.
 
@@ -118,8 +118,8 @@ This is a classic horizontal privilege escalation / IDOR.
 
 ## Key Takeaways
 
-- Sequential IDs + missing ownership checks = classic IDOR.
-- A valid session/token is not enough — the server must confirm the user is allowed to access *this particular* resource.
+- Sequential IDs + missing ownership checks - classic IDOR.
+- A valid session/token is not enough - the server must confirm the user is allowed to access *this particular* resource.
 - Basket, order, profile, and file endpoints are common IDOR targets.
 
 ---
