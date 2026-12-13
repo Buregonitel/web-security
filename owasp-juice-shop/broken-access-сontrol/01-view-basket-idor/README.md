@@ -91,10 +91,6 @@ This is a classic horizontal privilege escalation / IDOR.
 
 ![Basket response](02-basket-response.jpeg)
 
-### Request headers (IDOR)
-
-![Request headers](03-request-headers.jpeg)
-
 ### curl example
 
 ![curl example](04-curl-example.jpeg)
