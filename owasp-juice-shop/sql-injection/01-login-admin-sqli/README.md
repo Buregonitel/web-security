@@ -164,7 +164,7 @@ Can block common SQLi patterns as an additional layer, but should never be the o
 
 ### 6. Use an ORM correctly
 
-Most modern ORMs (Sequelize, TypeORM, Prisma, etc.) use parameterized queries by default — **if** you use their query builders instead of raw SQL.
+Most modern ORMs (Sequelize, TypeORM, Prisma, etc.) use parameterized queries by default - **if** you use their query builders instead of raw SQL.
 
 ---
 
