@@ -20,7 +20,7 @@ Log in to the application using the user account of **Jim** (`jim@juice-sh.op`).
 
 Two possible paths:
 
-1. Classic authentication bypass (`' OR 1=1--`) — returns the first user (usually admin).
+1. Classic authentication bypass (`' OR 1=1--`) - returns the first user (usually admin).
 2. Targeted login using Jim’s email + a bypass payload, or using the password hash obtained from the previous challenge.
 
 In this case the successful payload used was:
