@@ -118,10 +118,10 @@ UNION SELECT sql,2,3,4,5,6,7,8,9,10 FROM sqlite_master--%'
 
 ## Prevention Methods
 
-1. **Parameterized queries / Prepared statements** — never concatenate user input into SQL.
-2. **Input validation** — reject unexpected characters (`'`, `"`, `;`, `--`, `UNION`, etc.).
-3. **Least privilege** — application DB user should not be able to read `sqlite_master` if possible.
-4. **Error handling** — never return raw database errors to the client.
+1. **Parameterized queries / Prepared statements** - never concatenate user input into SQL.
+2. **Input validation** - reject unexpected characters (`'`, `"`, `;`, `--`, `UNION`, etc.).
+3. **Least privilege** - application DB user should not be able to read `sqlite_master` if possible.
+4. **Error handling** - never return raw database errors to the client.
 5. **WAF** as an additional layer (not primary protection).
 
 ---
@@ -136,5 +136,5 @@ UNION SELECT sql,2,3,4,5,6,7,8,9,10 FROM sqlite_master--%'
 
 ## References
 
-- [OWASP Juice Shop – Database Schema](https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html)
-- [OWASP – SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection)
+- [OWASP Juice Shop - Database Schema](https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html)
+- [OWASP - SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection)
