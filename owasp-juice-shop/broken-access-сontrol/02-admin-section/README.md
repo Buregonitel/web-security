@@ -1,4 +1,4 @@
-# OWASP Juice Shop — Admin Section
+# OWASP Juice Shop - Admin Section
 
 **Challenge:** Admin Section  
 **Difficulty:** ★★☆☆☆  
@@ -71,7 +71,7 @@ http://localhost:3000/#/administration
 
 ## Prevention Methods
 
-1. **Never rely on client-side role checks** — always enforce authorization on the server.
+1. **Never rely on client-side role checks** - always enforce authorization on the server.
 2. Protect every admin API endpoint with proper role verification.
 3. Use short-lived tokens and strong session management.
 4. Implement server-side rendering or additional checks for sensitive pages when possible.
