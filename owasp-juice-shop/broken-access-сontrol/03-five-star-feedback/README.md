@@ -67,7 +67,7 @@ Authorization: Bearer <token>
 ## Key Takeaways
 
 - Destructive actions (DELETE) must be tightly controlled.
-- Client-side hiding of the admin UI is not security — the API must enforce authorization.
+- Client-side hiding of the admin UI is not security - the API must enforce authorization.
 
 ---
 
