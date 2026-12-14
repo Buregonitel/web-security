@@ -19,7 +19,7 @@ View another user’s shopping basket.
 **Insecure Direct Object Reference (IDOR)** on the basket endpoint:
 
 ```
-GET /rest/basket/{id}
+GET /rest/basket/6
 ```
 
 The application does not properly verify that the authenticated user is the owner of the requested basket.  
