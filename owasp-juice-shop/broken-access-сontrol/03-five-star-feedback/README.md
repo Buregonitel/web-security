@@ -1,4 +1,4 @@
-# OWASP Juice Shop — Five-Star Feedback
+# OWASP Juice Shop - Five-Star Feedback
 
 **Challenge:** Five-Star Feedback  
 **Difficulty:** ★★☆☆☆  
