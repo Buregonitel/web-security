@@ -1,7 +1,7 @@
-# OWASP Juice Shop — Forged Feedback
+# OWASP Juice Shop - Forged Feedback
 
 **Challenge:** Forged Feedback  
-**Difficulty:** ★★☆☆☆  
+**Difficulty:** ★★★☆☆  
 **Category:** Broken Access Control / Mass Assignment  
 **Date Completed:** 14 December 2026  
 **Status:** Solved
