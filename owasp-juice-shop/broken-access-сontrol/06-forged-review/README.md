@@ -1,7 +1,7 @@
-# OWASP Juice Shop — Forged Review
+# OWASP Juice Shop - Forged Review
 
 **Challenge:** Forged Review  
-**Difficulty:** ★★☆☆☆  
+**Difficulty:** ★★★☆☆  
 **Category:** Broken Access Control / Mass Assignment  
 **Date Completed:** 15 December 2026  
 **Status:** Solved
