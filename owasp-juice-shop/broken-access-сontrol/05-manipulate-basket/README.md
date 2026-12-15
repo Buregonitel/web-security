@@ -1,7 +1,7 @@
-# OWASP Juice Shop — Manipulate Basket
+# OWASP Juice Shop - Manipulate Basket
 
 **Challenge:** Manipulate Basket  
-**Difficulty:** ★★☆☆☆  
+**Difficulty:** ★★★☆☆  
 **Category:** Broken Access Control / IDOR  
 **Date Completed:** 15 December 2026  
 **Status:** Solved
