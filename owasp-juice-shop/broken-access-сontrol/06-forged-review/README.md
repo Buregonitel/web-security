@@ -87,7 +87,7 @@ This is a classic **mass assignment / broken access control** issue (same patter
 
 ![Write review UI](02-write-review-ui.png)
 
-### Request with modified author
+### Request author
 
 ![Request author](03-request-author.png)
 
