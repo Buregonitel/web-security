@@ -78,7 +78,7 @@ New Password:      <any strong password>
 
 ## Prevention Methods
 
-1. Security questions are generally weak — prefer more modern recovery methods (email link, TOTP, WebAuthn).
+1. Security questions are generally weak - prefer more modern recovery methods (email link, TOTP, WebAuthn).
 2. Never use answers that are publicly known or easily researchable.
 3. Rate-limit password reset attempts.
 4. Notify the user when a password reset occurs.
