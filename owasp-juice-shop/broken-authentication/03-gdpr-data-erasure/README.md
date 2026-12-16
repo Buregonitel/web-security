@@ -2,7 +2,7 @@
 
 **Challenge:** GDPR Data Erasure  
 **Difficulty:** ★★★☆☆  
-**Category:** Broken Authentication / Improper Soft Delete  
+**Category:** Broken Authentication / Improper Soft Delete + SQL Injection  
 **Date Completed:** 16 December 2026  
 **Status:** Solved
 
@@ -14,63 +14,85 @@ Log in with **Chris’ erased user account**.
 
 ---
 
-## Discovered Vulnerability
+## What Happened (Root Cause)
 
-Chris’s account is marked for deletion (`deletedFlag: true` in static data) and is soft-deleted via Sequelize’s `paranoid: true` + `deletedAt`.
-
-The login query normally filters out soft-deleted users:
+1. In `users.yml` Chris has `deletedFlag: true`.
+2. On application startup `datacreator.ts` creates the user, stores it in `datacache`, then calls `deleteUser()`.
+3. `UserModel.destroy()` performs a **soft delete**: it sets `deletedAt` instead of physically removing the row.
+4. The normal login SQL query excludes soft-deleted accounts:
 
 ```sql
 SELECT * FROM Users 
-WHERE email = '...' AND password = '...' AND deletedAt IS NULL
+WHERE email = '...' 
+  AND password = '...' 
+  AND deletedAt IS NULL
 ```
 
-However, the account can still be accessed under certain conditions (or the soft-delete can be bypassed / the credentials remain valid in some flows), allowing login as the “erased” user `chris.pike@juice-sh.op`.
+5. **SQL Injection** was used to bypass the `deletedAt IS NULL` condition.
+6. After successful login, `verifyPostLoginChallenges()` compared the logged-in user’s ID with `users.chris.id` and marked the challenge as solved.
 
 ---
 
-## Key Findings from Source Code
+## Discovered Vulnerability
 
-### 1. Chris credentials (static data)
+Combination of:
 
-```yaml
-email: chris.pike
-password: 'uss enterprise'
-key: chris
-role: 'customer'
-deletedFlag: true
-```
-
-### 2. Soft delete implementation
-
-- Models use `paranoid: true`
-- `deleteUser()` calls `UserModel.destroy()` (soft delete)
-- Login query explicitly checks `deletedAt IS NULL`
-
-### 3. Data erasure flow
-
-The `/dataErasure` route creates a `PrivacyRequest` with `deletionRequested: true` and clears the session cookie.  
-Chris’s account was created with `deletedFlag: true`, so it is soft-deleted at startup.
+- Soft-delete implementation that still leaves the account data in the database
+- Login query that can be manipulated via SQL Injection
+- Challenge verification that only checks the user ID after authentication
 
 ---
 
 ## Exploitation Steps
 
-1. Discover Chris’s credentials from `data/static/users.yml` (or via other leaks).
-2. Attempt login with:
+1. Discover Chris’s credentials (from static data / source):
 
 ```
 email:    chris.pike@juice-sh.op
 password: uss enterprise
 ```
 
-3. Successfully authenticate as the erased account → challenge solved.
+2. Use SQL Injection on the login form to bypass the `deletedAt IS NULL` filter (classic authentication bypass / comment-out technique or equivalent).
+
+3. Successfully authenticate as the soft-deleted Chris account.
+
+4. Challenge is automatically solved by the post-login verification logic.
+
+---
+
+## Key Findings from Source Code
+
+### Soft delete
+
+- Models use `paranoid: true`
+- `deleteUser()` → `UserModel.destroy()` (sets `deletedAt`)
+
+### Login query (vulnerable)
+
+```ts
+models.sequelize.query(
+  `SELECT * FROM Users WHERE email = '${req.body.email || ''}' 
+   AND password = '${security.hash(req.body.password || '')}' 
+   AND deletedAt IS NULL`, 
+  { model: UserModel, plain: true }
+)
+```
+
+String concatenation → SQL Injection possible.
+
+### Challenge verification
+
+```ts
+challengeUtils.solveIf(challenges.ghostLoginChallenge, () => { 
+  return user.id === users.chris.id 
+})
+```
 
 ---
 
 ## Result of Exploitation
 
-- Logged in as `chris.pike@juice-sh.op`
+- Logged in as `chris.pike@juice-sh.op` (erased account)
 - Challenge **GDPR Data Erasure** marked as solved
 
 ---
@@ -117,18 +139,19 @@ password: uss enterprise
 
 ## Prevention Methods
 
-1. Soft-deleted accounts must be completely unusable for authentication.
-2. Ensure every authentication path (login, token refresh, password reset, etc.) respects the soft-delete flag.
-3. Prefer hard delete or irreversible anonymization for GDPR erasure when possible.
-4. Never leave credentials of deleted accounts in a usable state.
+1. **Use parameterized / prepared statements** instead of string concatenation.
+2. Never rely only on client-side or query-level filters for authorization.
+3. Always enforce account status (deleted / locked / disabled) on the server after authentication.
+4. Thoroughly test authentication paths for soft-deleted and blocked accounts.
+5. Prefer irreversible anonymization or hard delete for GDPR erasure when feasible.
 
 ---
 
 ## Key Takeaways
 
-- Soft delete (`paranoid`) is convenient but easy to get wrong.
-- A deleted account that can still log in defeats the purpose of GDPR data erasure.
-- Static data + source code review is often enough to solve this challenge.
+- Soft delete + vulnerable login query = deleted accounts can still be used.
+- SQL Injection remains a powerful way to bypass additional WHERE conditions.
+- Challenge logic that only checks user ID after login can be triggered once authentication succeeds.
 
 ---
 
@@ -136,3 +159,4 @@ password: uss enterprise
 
 - [OWASP Juice Shop – GDPR Data Erasure](https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-authentication.html)
 - [OWASP – Broken Authentication](https://owasp.org/www-project-top-ten/2017/A2_2017-Broken_Authentication)
+- [OWASP – SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection)
