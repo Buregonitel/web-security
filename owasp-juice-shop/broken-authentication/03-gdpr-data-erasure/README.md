@@ -1,4 +1,4 @@
-# OWASP Juice Shop — GDPR Data Erasure
+# OWASP Juice Shop - GDPR Data Erasure
 
 **Challenge:** GDPR Data Erasure  
 **Difficulty:** ★★★☆☆  
