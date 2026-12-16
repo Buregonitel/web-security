@@ -1,4 +1,4 @@
-# OWASP Juice Shop — Bjoern's Favorite Pet
+# OWASP Juice Shop - Bjoern's Favorite Pet
 
 **Challenge:** Bjoern's Favorite Pet  
 **Difficulty:** ★★☆☆☆  
