@@ -1,7 +1,7 @@
-# OWASP Juice Shop — Password Strength
+# OWASP Juice Shop - Password Strength
 
 **Challenge:** Password Strength  
-**Difficulty:** ★☆☆☆☆  
+**Difficulty:** ★★☆☆☆  
 **Category:** Broken Authentication / Weak Credentials  
 **Date Completed:** 15 December 2026  
 **Status:** Solved
