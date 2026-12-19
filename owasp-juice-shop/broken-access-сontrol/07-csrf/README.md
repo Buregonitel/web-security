@@ -1,7 +1,7 @@
-# OWASP Juice Shop — CSRF
+# OWASP Juice Shop - CSRF
 
 **Challenge:** CSRF  
-**Difficulty:** ★★☆☆☆  
+**Difficulty:** ★★★☆☆  
 **Category:** Cross-Site Request Forgery  
 **Date Completed:** 18 December 2026  
 **Status:** Solved
