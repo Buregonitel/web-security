@@ -33,7 +33,6 @@ web-security/
 | [OWASP Juice Shop](./owasp-juice-shop/) | SQLi, XSS, Broken Access Control, Broken Authentication, CSRF | **16** | ✅ (1 partial) |
 | [Nmap](./Nmap/) | Live Host Discovery, Basic Port Scans, Further Nmap | **3** rooms | ✅ |
 | [Wireshark-tcpdump](./Wireshark-tcpdump/) | tcpdump practice + malware traffic analysis exercises | **4** | ✅ |
-| Burp Suite | Proxy, Repeater, Intruder basics | - | In progress / notes |
 
 ---
 
