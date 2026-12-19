@@ -1,10 +1,10 @@
-# OWASP Juice Shop - CSRF
+# OWASP Juice Shop — CSRF
 
 **Challenge:** CSRF  
-**Difficulty:** ★★★☆☆  
+**Difficulty:** ★★☆☆☆  
 **Category:** Cross-Site Request Forgery  
-**Date Completed:** 18 December 2026  
-**Status:** Solved
+**Date:** 18 December 2026  
+**Status:** Partially completed
 
 ---
 
@@ -14,21 +14,40 @@ Change the username of a logged-in user via a Cross-Site Request Forgery attack 
 
 ---
 
+## What Was Achieved
+
+- CSRF-запрос успешно изменил профиль (username → `csrf_test`).
+- Сам state-changing запрос без CSRF-токена отработал.
+
+## Почему challenge не засчитался
+
+Проверка условия challenge **не прошла** по следующим причинам:
+
+1. **`Origin: null`**  
+   В запросе пришёл `Origin: null` (или отсутствовал ожидаемый Origin/Referer).  
+   Код challenge проверяет, что Origin или Referer содержит разрешённый URL из конфига:
+
+   ```ts
+   challengeUtils.solveIf(challenges.csrfChallenge, () => {
+     const url = config.get<string>('challenges.overwriteUrlForCsrfChallenge')
+     return ((req.headers.origin?.includes('://' + url.replace(/^https?:\/\//, '')) ??
+             (req.headers.referer?.includes('://' + url.replace(/^https?:\/\//, '')))) &&
+             req.body.username !== user.username)
+   })
+   ```
+
+2. **Ограничения браузера из-за изолированного iframe**  
+   Браузер ограничил заголовки запроса из-за особенностей изолированного iframe (sandbox / opaque origin).  
+   В результате Origin стал `null`, и условие `origin/referer includes allowed URL` не выполнилось.
+
+Итог: профиль изменился, но автоматическая проверка challenge не сработала.
+
+---
+
 ## Discovered Vulnerability
 
 The profile update endpoint (`POST /profile`) accepts a username change without any CSRF token / anti-CSRF protection.  
 The application only checks that the request comes from a specific allowed origin (configured in `overwriteUrlForCsrfChallenge`) and that the username actually changed.
-
-### Challenge verification logic (from source)
-
-```ts
-challengeUtils.solveIf(challenges.csrfChallenge, () => {
-  const url = config.get<string>('challenges.overwriteUrlForCsrfChallenge')
-  return ((req.headers.origin?.includes('://' + url.replace(/^https?:\/\//, '')) ??
-          (req.headers.referer?.includes('://' + url.replace(/^https?:\/\//, '')))) &&
-          req.body.username !== user.username)
-})
-```
 
 Default allowed origin in config:
 
@@ -38,7 +57,7 @@ overwriteUrlForCsrfChallenge: 'http://html-edit.squarefree.com'
 
 ---
 
-## Exploitation Steps
+## Exploitation Steps (выполненные)
 
 1. Log in to Juice Shop and open the User Profile page (`/#/profile`).
 2. Create a simple HTML form on an allowed external origin (e.g. http://html-edit.squarefree.com):
@@ -52,14 +71,8 @@ overwriteUrlForCsrfChallenge: 'http://html-edit.squarefree.com'
 
 3. While authenticated in Juice Shop (same browser), submit the form from the external page.
 4. The request carries the session cookie → username is changed to `csrf_test`.
-5. Challenge is solved automatically.
 
----
-
-## Result of Exploitation
-
-- Username successfully changed via CSRF from an external site.
-- Challenge **CSRF** marked as solved.
+Для полного засчитывания challenge нужно, чтобы Origin/Referer содержал разрешённый URL (не `null`).
 
 ---
 
@@ -99,9 +112,10 @@ overwriteUrlForCsrfChallenge: 'http://html-edit.squarefree.com'
 
 ## Key Takeaways
 
-- Classic CSRF still works when state-changing endpoints lack proper protection.
-- Juice Shop intentionally allows a specific external origin so the challenge can be solved safely in a lab environment.
-- Always test authenticated state-changing actions from third-party origins.
+- Classic CSRF still works when state-changing endpoints lack proper protection (профиль действительно изменился).
+- Автоматическая проверка challenge в Juice Shop дополнительно смотрит на Origin/Referer.
+- Изолированные iframe / sandbox могут давать `Origin: null` и ломать такие проверки.
+- Для полного решения нужно обеспечить корректный Origin/Referer с разрешённого домена.
 
 ---
 
