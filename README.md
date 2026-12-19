@@ -34,7 +34,7 @@ web-security/
 | [OWASP Juice Shop](./owasp-juice-shop/) | SQLi, XSS, Broken Access Control, Broken Authentication, CSRF | **16** | ✅ (1 partial) |
 | [Nmap](./Nmap/) | Live Host Discovery, Basic Port Scans, Further Nmap | **3** rooms | ✅ |
 | [Wireshark-tcpdump](./Wireshark-tcpdump/) | tcpdump practice + malware traffic analysis exercises | **4** | ✅ |
-| Burp Suite | Proxy, Repeater, Intruder basics | — | In progress / notes |
+| Burp Suite | Proxy, Repeater, Intruder basics | - | In progress / notes |
 
 ---
 
@@ -67,7 +67,7 @@ Local instance challenges covering common web vulnerabilities.
 |----------|------------|
 | SQL Injection | 3 |
 | XSS (DOM + Bonus Payload) | 2 |
-| Broken Access Control | 7 (1 partial – CSRF) |
+| Broken Access Control | 7 (1 partial - CSRF) |
 | Broken Authentication | 4 |
 
 Includes source-level analysis (soft-delete bypass, security questions, mass assignment, IDOR).
@@ -80,9 +80,9 @@ Includes source-level analysis (soft-delete bypass, security questions, mass ass
 
 Full progression through the free Nmap rooms:
 
-1. **Nmap Live Host Discovery** — ARP, ICMP, TCP/UDP host discovery
-2. **Nmap Basic Port Scans** — Connect, SYN, UDP scans + port states
-3. **Further Nmap** — NULL/FIN/Xmas, NSE, firewall evasion, practical enumeration
+1. **Nmap Live Host Discovery** - ARP, ICMP, TCP/UDP host discovery
+2. **Nmap Basic Port Scans** - Connect, SYN, UDP scans + port states
+3. **Further Nmap** - NULL/FIN/Xmas, NSE, firewall evasion, practical enumeration
 
 → [Nmap README](./Nmap/README.md)
 
@@ -90,8 +90,8 @@ Full progression through the free Nmap rooms:
 
 ### Wireshark & tcpdump
 
-- **tcpdump-practice** — local labs (HTTP capture, TCP flags, RST, timeouts, DNS)
-- **malware-traffic-analysis** — 3 real exercises from malware-traffic-analysis.net  
+- **tcpdump-practice** - local labs (HTTP capture, TCP flags, RST, timeouts, DNS)
+- **malware-traffic-analysis** - 3 real exercises from malware-traffic-analysis.net  
   (Kongtuke ClickFix, Natureforce / CNCmachineRMS, NetSupport RAT)
 
 → [Wireshark-tcpdump README](./Wireshark-tcpdump/README.md)
