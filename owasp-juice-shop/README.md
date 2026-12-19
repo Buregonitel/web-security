@@ -48,12 +48,12 @@ Also triggered: **Error Handling** (unhandled 500 during SQLi testing).
 | 01 | [View Basket](./broken-access-сontrol/01-view-basket-idor/) | ★★☆☆☆ | IDOR on `/rest/basket/{id}` | ✅ |
 | 02 | [Admin Section](./broken-access-сontrol/02-admin-section/) | ★★☆☆☆ | Client-side role check bypass | ✅ |
 | 03 | [Five-Star Feedback](./broken-access-сontrol/03-five-star-feedback/) | ★★☆☆☆ | Mass DELETE of feedbacks | ✅ |
-| 04 | [Forged Feedback](./broken-access-сontrol/04-forged-feedback/) | ★★★☆☆ | IDOR – forge `UserId` in feedback | ✅ |
-| 05 | [Manipulate Basket](./broken-access-сontrol/05-manipulate-basket/) | ★★★☆☆ | IDOR – add item to foreign `BasketId` | ✅ |
+| 04 | [Forged Feedback](./broken-access-сontrol/04-forged-feedback/) | ★★★☆☆ | IDOR - forge `UserId` in feedback | ✅ |
+| 05 | [Manipulate Basket](./broken-access-сontrol/05-manipulate-basket/) | ★★★☆☆ | IDOR - add item to foreign `BasketId` | ✅ |
 | 06 | [Forged Review](./broken-access-сontrol/06-forged-review/) | ★★★☆☆ | Mass assignment of `author` field | ✅ |
 | 07 | [CSRF](./broken-access-сontrol/07-csrf/) | ★★★☆☆ | CSRF form from external origin | ⚠️ Partial |
 
-### CSRF – Partial Completion Note
+### CSRF - Partial Completion Note
 
 - CSRF request successfully changed the username (`csrf_test`).
 - Challenge verification failed because the request had `Origin: null`.
