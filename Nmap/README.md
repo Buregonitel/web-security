@@ -123,7 +123,7 @@ sudo nmap -sS -Pn -oA scan_results <IP>
 ## Key Takeaways
 
 - Always start with **host discovery** when possible; use `-Pn` on filtered networks (common on TryHackMe).
-- Prefer **SYN scan (`-sS`)** over Connect scan — faster and less noisy.
+- Prefer **SYN scan (`-sS`)** over Connect scan - faster and less noisy.
 - UDP scanning is slow; use `--top-ports` or `-F` first.
 - NULL / FIN / Xmas scans help when SYN is blocked by a firewall.
 - NSE scripts (especially `vuln` and service-specific ones) greatly speed up enumeration.
