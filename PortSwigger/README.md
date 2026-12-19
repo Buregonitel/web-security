@@ -20,7 +20,7 @@ Hands-on write-ups of labs completed on the [PortSwigger Web Security Academy](h
 | [SSRF](./server-side-request-forgery-ssrf/) | 4 | ✅ |
 | [OS Command Injection](./os-command-injection/) | 2 | ✅ |
 | [File Upload](./file-upload-vulnerabilities/) | 1 | ✅ |
-| **Total** | **30** | — |
+| **Total** | **30** | - |
 
 ---
 
