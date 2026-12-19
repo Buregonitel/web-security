@@ -1,4 +1,4 @@
-# web-security
+# Web-Security
 
 Personal learning repository focused on **web application security**, network reconnaissance, and traffic analysis.
 
