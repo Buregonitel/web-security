@@ -1,7 +1,7 @@
-# OWASP Juice Shop — CSRF
+# OWASP Juice Shop - CSRF
 
 **Challenge:** CSRF  
-**Difficulty:** ★★☆☆☆  
+**Difficulty:** ★★★☆☆  
 **Category:** Cross-Site Request Forgery  
 **Date:** 18 December 2026  
 **Status:** Partially completed
@@ -90,7 +90,7 @@ For the challenge to be fully counted, Origin/Referer must contain the allowed U
 
 ![Config](03-config-overwrite-url.png)
 
-### updateUserProfile.ts – challenge check
+### updateUserProfile.ts - challenge check
 
 ![Source code](04-update-user-profile-source.png)
 
