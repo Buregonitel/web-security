@@ -1,7 +1,7 @@
-# OWASP Juice Shop — Reset Bender's Password
+# OWASP Juice Shop - Reset Bender's Password
 
 **Challenge:** Reset Bender's Password  
-**Difficulty:** ★★☆☆☆  
+**Difficulty:** ★★★☆☆  
 **Category:** Broken Authentication / Security Question  
 **Date Completed:** 18 December 2026  
 **Status:** Solved
@@ -80,7 +80,7 @@ New Password:      <any strong password>
 
 ## Prevention Methods
 
-1. Security questions are generally weak — prefer modern recovery methods (email link, TOTP, WebAuthn).
+1. Security questions are generally weak - prefer modern recovery methods (email link, TOTP, WebAuthn).
 2. Never use answers that are publicly known, from fiction, or easily researchable.
 3. Rate-limit password reset attempts.
 4. Notify the user when a password reset occurs.
@@ -93,7 +93,7 @@ New Password:      <any strong password>
 
 - Security questions with public or fictional answers provide almost no security.
 - Static data files and source code review are common ways to obtain the required answer in lab environments.
-- Same pattern as “Bjoern’s Favorite Pet” – knowledge-based authentication is discouraged.
+- Same pattern as “Bjoern’s Favorite Pet” - knowledge-based authentication is discouraged.
 
 ---
 
