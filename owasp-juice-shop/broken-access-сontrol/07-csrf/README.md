@@ -16,16 +16,16 @@ Change the username of a logged-in user via a Cross-Site Request Forgery attack 
 
 ## What Was Achieved
 
-- CSRF-запрос успешно изменил профиль (username → `csrf_test`).
-- Сам state-changing запрос без CSRF-токена отработал.
+- The CSRF request successfully changed the profile (username → `csrf_test`).
+- The state-changing request without a CSRF token worked as expected.
 
-## Почему challenge не засчитался
+## Why the Challenge Was Not Marked as Solved
 
-Проверка условия challenge **не прошла** по следующим причинам:
+The challenge condition check **failed** for the following reasons:
 
 1. **`Origin: null`**  
-   В запросе пришёл `Origin: null` (или отсутствовал ожидаемый Origin/Referer).  
-   Код challenge проверяет, что Origin или Referer содержит разрешённый URL из конфига:
+   The request arrived with `Origin: null` (or without the expected Origin/Referer).  
+   The challenge verification code checks that Origin or Referer contains the allowed URL from the config:
 
    ```ts
    challengeUtils.solveIf(challenges.csrfChallenge, () => {
@@ -36,11 +36,11 @@ Change the username of a logged-in user via a Cross-Site Request Forgery attack 
    })
    ```
 
-2. **Ограничения браузера из-за изолированного iframe**  
-   Браузер ограничил заголовки запроса из-за особенностей изолированного iframe (sandbox / opaque origin).  
-   В результате Origin стал `null`, и условие `origin/referer includes allowed URL` не выполнилось.
+2. **Browser restrictions due to isolated iframe**  
+   The browser restricted request headers because of the characteristics of an isolated iframe (sandbox / opaque origin).  
+   As a result, Origin became `null`, and the condition `origin/referer includes allowed URL` was not satisfied.
 
-Итог: профиль изменился, но автоматическая проверка challenge не сработала.
+**Outcome:** The profile was changed, but the automatic challenge verification did not pass.
 
 ---
 
@@ -57,7 +57,7 @@ overwriteUrlForCsrfChallenge: 'http://html-edit.squarefree.com'
 
 ---
 
-## Exploitation Steps (выполненные)
+## Exploitation Steps (Performed)
 
 1. Log in to Juice Shop and open the User Profile page (`/#/profile`).
 2. Create a simple HTML form on an allowed external origin (e.g. http://html-edit.squarefree.com):
@@ -72,7 +72,7 @@ overwriteUrlForCsrfChallenge: 'http://html-edit.squarefree.com'
 3. While authenticated in Juice Shop (same browser), submit the form from the external page.
 4. The request carries the session cookie → username is changed to `csrf_test`.
 
-Для полного засчитывания challenge нужно, чтобы Origin/Referer содержал разрешённый URL (не `null`).
+For the challenge to be fully counted, Origin/Referer must contain the allowed URL (not `null`).
 
 ---
 
@@ -112,10 +112,10 @@ overwriteUrlForCsrfChallenge: 'http://html-edit.squarefree.com'
 
 ## Key Takeaways
 
-- Classic CSRF still works when state-changing endpoints lack proper protection (профиль действительно изменился).
-- Автоматическая проверка challenge в Juice Shop дополнительно смотрит на Origin/Referer.
-- Изолированные iframe / sandbox могут давать `Origin: null` и ломать такие проверки.
-- Для полного решения нужно обеспечить корректный Origin/Referer с разрешённого домена.
+- Classic CSRF still works when state-changing endpoints lack proper protection (the profile was actually changed).
+- Juice Shop’s automatic challenge check additionally inspects Origin/Referer.
+- Isolated iframes / sandbox can produce `Origin: null` and break such checks.
+- For a full solution, a correct Origin/Referer from the allowed domain is required.
 
 ---
 
