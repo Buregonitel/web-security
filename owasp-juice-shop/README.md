@@ -1,9 +1,9 @@
 # OWASP Juice Shop
 
-Hands-on write-ups of challenges solved in [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) — a deliberately vulnerable web application for security training.
+Hands-on write-ups of challenges solved in [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) - a deliberately vulnerable web application for security training.
 
 **Platform:** Local instance (Docker)  
-**Period:** December 2026  
+**Period:** November-December 2026  
 **Focus:** SQL Injection, XSS, Broken Access Control, Broken Authentication, CSRF
 
 ---
@@ -16,7 +16,7 @@ Hands-on write-ups of challenges solved in [OWASP Juice Shop](https://owasp.org/
 | [XSS](./xss/) | 2 | ✅ Completed |
 | [Broken Access Control](./broken-access-сontrol/) | 7 | ✅ 6 solved · 1 partial |
 | [Broken Authentication](./broken-authentication/) | 4 | ✅ Completed |
-| **Total** | **16** | — |
+| **Total** | **16** | - |
 
 ---
 
@@ -36,7 +36,7 @@ Also triggered: **Error Handling** (unhandled 500 during SQLi testing).
 
 | # | Challenge | Difficulty | Key Technique |
 |---|-----------|------------|---------------|
-| 01 | [DOM XSS](./xss/01-dom-xss/) | ★★☆☆☆ | DOM sink via search / `innerHTML` |
+| 01 | [DOM XSS](./xss/01-dom-xss/) | ★★★☆☆ | DOM sink via search / `innerHTML` |
 | 02 | [Bonus Payload](./xss/02-bonus-payload-dom-xss/) | ★★★☆☆ | Specific SoundCloud iframe payload |
 
 ---
@@ -48,10 +48,10 @@ Also triggered: **Error Handling** (unhandled 500 during SQLi testing).
 | 01 | [View Basket](./broken-access-сontrol/01-view-basket-idor/) | ★★☆☆☆ | IDOR on `/rest/basket/{id}` | ✅ |
 | 02 | [Admin Section](./broken-access-сontrol/02-admin-section/) | ★★☆☆☆ | Client-side role check bypass | ✅ |
 | 03 | [Five-Star Feedback](./broken-access-сontrol/03-five-star-feedback/) | ★★☆☆☆ | Mass DELETE of feedbacks | ✅ |
-| 04 | [Forged Feedback](./broken-access-сontrol/04-forged-feedback/) | ★★☆☆☆ | IDOR – forge `UserId` in feedback | ✅ |
-| 05 | [Manipulate Basket](./broken-access-сontrol/05-manipulate-basket/) | ★★☆☆☆ | IDOR – add item to foreign `BasketId` | ✅ |
-| 06 | [Forged Review](./broken-access-сontrol/06-forged-review/) | ★★☆☆☆ | Mass assignment of `author` field | ✅ |
-| 07 | [CSRF](./broken-access-сontrol/07-csrf/) | ★★☆☆☆ | CSRF form from external origin | ⚠️ Partial |
+| 04 | [Forged Feedback](./broken-access-сontrol/04-forged-feedback/) | ★★★☆☆ | IDOR – forge `UserId` in feedback | ✅ |
+| 05 | [Manipulate Basket](./broken-access-сontrol/05-manipulate-basket/) | ★★★☆☆ | IDOR – add item to foreign `BasketId` | ✅ |
+| 06 | [Forged Review](./broken-access-сontrol/06-forged-review/) | ★★★☆☆ | Mass assignment of `author` field | ✅ |
+| 07 | [CSRF](./broken-access-сontrol/07-csrf/) | ★★★☆☆ | CSRF form from external origin | ⚠️ Partial |
 
 ### CSRF – Partial Completion Note
 
@@ -69,7 +69,7 @@ Also triggered: **Error Handling** (unhandled 500 during SQLi testing).
 | 01 | [Password Strength](./broken-authentication/01-password-strength/) | ★☆☆☆☆ | Default admin password (`admin123`) |
 | 02 | [Bjoern's Favorite Pet](./broken-authentication/02-bjoerns-favorite-pet/) | ★★☆☆☆ | Security question answer (`Zaya`) |
 | 03 | [GDPR Data Erasure](./broken-authentication/03-gdpr-data-erasure/) | ★★★☆☆ | Soft-delete bypass via SQLi (`deletedAt`) |
-| 04 | [Reset Bender's Password](./broken-authentication/04-reset-benders-password/) | ★★☆☆☆ | Security question answer (`Stop'n'Drop`) |
+| 04 | [Reset Bender's Password](./broken-authentication/04-reset-benders-password/) | ★★★☆☆ | Security question answer (`Stop'n'Drop`) |
 
 ---
 
@@ -123,7 +123,7 @@ owasp-juice-shop/
 ```
 
 Each challenge folder contains:
-- `README.md` — detailed write-up (goal, vulnerability, steps, prevention)
+- `README.md` - detailed write-up (goal, vulnerability, steps, prevention)
 - Screenshots of the exploitation process
 
 ---
