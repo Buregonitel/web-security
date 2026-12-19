@@ -4,7 +4,7 @@ Hands-on write-ups of labs completed on the [PortSwigger Web Security Academy](h
 
 **Platform:** PortSwigger Web Security Academy  
 **Level:** Apprentice (and selected Practitioner where noted)  
-**Period:** November – December 2026  
+**Period:** November - December 2026  
 
 ---
 
