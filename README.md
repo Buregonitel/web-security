@@ -6,7 +6,7 @@ Hands-on write-ups, lab notes, and practical exercises from:
 
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security)
 - [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/)
-- [TryHackMe](https://tryhackme.com/) (Nmap, Burp Suite rooms)
+- [TryHackMe](https://tryhackme.com/) (Nmap)
 - [malware-traffic-analysis.net](https://www.malware-traffic-analysis.net/)
 
 **Period:** November – December 2026  
