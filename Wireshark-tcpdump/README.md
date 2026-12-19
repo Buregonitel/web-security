@@ -3,7 +3,7 @@
 Practical packet capture and traffic analysis notes for web security and SOC work.
 
 **Tools:** Wireshark, tcpdump  
-**Period:** November – December 2026  
+**Period:** November 2026  
 
 ---
 
@@ -13,7 +13,7 @@ Practical packet capture and traffic analysis notes for web security and SOC wor
 |---------|---------|--------|
 | [tcpdump-practice](./tcpdump-practice/) | Local lab exercises with BPF filters | ✅ |
 | [malware-traffic-analysis](./malware-traffic-analysis/) | 3 exercises from malware-traffic-analysis.net | ✅ |
-| **Total exercises** | **4** | — |
+| **Total exercises** | **4** | - |
 
 ---
 
@@ -58,11 +58,11 @@ Focus: identifying infected hosts, extracting IOCs, and answering SOC-style inci
 
 ### Common investigation workflow
 
-1. **Statistics → Endpoints** — identify top talkers / infected client
-2. **Ethernet** — extract MAC address
-3. **NBNS / BROWSER / DNS / LLMNR** — recover hostname
-4. **Kerberos** (`kerberos.CNameString`) — recover logged-in user account
-5. **HTTP / TCP** — locate C2, downloads, and export objects
+1. **Statistics → Endpoints** - identify top talkers / infected client
+2. **Ethernet** - extract MAC address
+3. **NBNS / BROWSER / DNS / LLMNR** - recover hostname
+4. **Kerberos** (`kerberos.CNameString`) - recover logged-in user account
+5. **HTTP / TCP** - locate C2, downloads, and export objects
 6. Hash extracted files (SHA-256) for threat intelligence
 
 ### Useful Wireshark display filters
