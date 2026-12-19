@@ -21,7 +21,6 @@ web-security/
 ├── owasp-juice-shop/         # OWASP Juice Shop challenges
 ├── Nmap/                     # TryHackMe Nmap series
 ├── Wireshark-tcpdump/        # Packet capture & malware traffic analysis
-└── Burp-Suite/               # Burp Suite practice (TryHackMe)
 ```
 
 ---
