@@ -26,7 +26,7 @@ Hands-on write-ups of challenges solved in [OWASP Juice Shop](https://owasp.org/
 |---|-----------|------------|---------------|
 | 01 | [Login Admin](./sql-injection/01-login-admin-sqli/) | ★☆☆☆☆ | Authentication bypass (`' OR 1=1--`) |
 | 02 | [Login Jim](./sql-injection/02-login-jim-sqli/) | ★★☆☆☆ | UNION SQLi + credential extraction |
-| 03 | [Database Schema](./sql-injection/03-database-schema-sqli/) | ★★☆☆☆ | UNION SQLi on `sqlite_master` |
+| 03 | [Database Schema](./sql-injection/03-database-schema-sqli/) | ★★★☆☆ | UNION SQLi on `sqlite_master` |
 
 Also triggered: **Error Handling** (unhandled 500 during SQLi testing).
 
